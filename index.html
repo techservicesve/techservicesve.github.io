@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      var savedScheme = localStorage.getItem('color-scheme');
+      if (savedScheme === 'light' || savedScheme === 'dark') {
+        document.querySelector('meta[name="color-scheme"]').content = savedScheme;
+      }
+    } catch (e) {}
+  </script>
+  <title>TechServices — Fieldwork Software &amp; Engineering Integrations</title>
+  <meta name="description" content="TechServices builds mobile fieldwork reporting tools and system integrations for building management and engineering teams.">
+  <meta name="theme-color" content="#0f172a" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link visually-hidden" href="#main-heading">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="TechServices home">
+        <svg class="brand-mark" width="32" height="32" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <rect width="64" height="64" rx="14" fill="#0F172A"/>
+          <rect x="6" y="6" width="52" height="52" rx="10" stroke="#38BDF8" stroke-width="2" stroke-opacity="0.4"/>
+          <path d="M16 22H34M25 22V44" stroke="#F8FAFC" stroke-width="4.5" stroke-linecap="round"/>
+          <path d="M47 24.5C47 22.567 44.985 21 42.5 21C40.015 21 38 22.567 38 24.5C38 26.8 40.5 27.6 43 28.4C45.5 29.2 48 30.2 48 33C48 35.485 45.538 37.5 42.5 37.5C39.462 37.5 37 35.485 37 33" stroke="#38BDF8" stroke-width="4.5" stroke-linecap="round"/>
+          <circle cx="48" cy="43" r="3" fill="#38BDF8"/>
+        </svg>
+        <span class="brand-name">TechServices</span>
+      </a>
+
+      <div class="header-actions">
+        <button
+          type="button"
+          class="icon-btn"
+          id="theme-toggle"
+          aria-label="Toggle color theme"
+          title="Toggle color theme"
+        >
+          <svg class="icon-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+          </svg>
+          <svg class="icon-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+          </svg>
+        </button>
+
+        <button
+          type="button"
+          class="nav-toggle"
+          id="nav-toggle"
+          aria-expanded="false"
+          aria-controls="primary-nav"
+          aria-label="Open navigation menu"
+        >
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16"/>
+          </svg>
+        </button>
+      </div>
+
+      <nav class="primary-nav" id="primary-nav" aria-label="Primary">
+        <ul>
+          <li><a href="#solutions">Solutions</a></li>
+          <li><a href="#integrations">Integrations</a></li>
+          <li><a href="#approach">Approach</a></li>
+          <li><a href="#contact" class="nav-cta">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">Software Development &amp; Technical Consulting</p>
+          <h1 id="main-heading" tabindex="-1">Fieldwork tools built for mobile engineering teams.</h1>
+          <p class="lead">
+            TechServices designs and delivers practical software for on-site technicians, building management operators, and engineering teams—connecting field reporting directly to the systems your business runs on.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#contact">Start a conversation</a>
+            <a class="btn btn-secondary" href="#solutions">Explore solutions</a>
+          </div>
+        </div>
+
+        <aside class="hero-panel" aria-label="Core capabilities summary">
+          <div class="panel-header">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span class="panel-title">Field-to-Office Architecture</span>
+          </div>
+          <dl class="capability-list">
+            <div>
+              <dt>Mobile Field Reporting</dt>
+              <dd>Offline-ready inspections, structured checklists, photo logs, and asset tagging.</dd>
+            </div>
+            <div>
+              <dt>BMS &amp; CMMS Integrations</dt>
+              <dd>Reliable APIs syncing work orders, telemetry, and compliance records.</dd>
+            </div>
+            <div>
+              <dt>Engineering Advisory</dt>
+              <dd>Pragmatic architecture, workflow automation, and custom tooling.</dd>
+            </div>
+          </dl>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section" id="solutions">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Solutions</p>
+          <h2>Purpose-built for teams working on-site</h2>
+          <p class="section-intro">
+            Generic office software breaks down in mechanical rooms, rooftops, and job sites. We build tools that respect connectivity limits, gloved hands, and tight engineering schedules.
+          </p>
+        </div>
+
+        <div class="card-grid">
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="5" y="2" width="14" height="20" rx="2"/>
+                <path d="M12 18h.01"/>
+              </svg>
+            </div>
+            <h3>Mobile Fieldwork Reporting</h3>
+            <p>
+              Fast, offline-first mobile forms and inspection workflows that capture measurements, photos, timestamps, and signatures—then sync cleanly when signal returns.
+            </p>
+            <ul class="tag-list">
+              <li>Offline-first sync</li>
+              <li>Asset &amp; QR tagging</li>
+              <li>Automated PDF reports</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
+                <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+              </svg>
+            </div>
+            <h3>Building &amp; Engineering Integrations</h3>
+            <p>
+              Bridge the gap between field teams and back-office platforms. We integrate mobile apps with BMS, CMMS, ERP, and document repositories without manual re-entry.
+            </p>
+            <ul class="tag-list">
+              <li>REST &amp; webhook pipelines</li>
+              <li>Work order sync</li>
+              <li>Telemetry ingestion</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m16 18 6-6-6-6"/>
+                <path d="m8 6-6 6 6 6"/>
+              </svg>
+            </div>
+            <h3>Software Development &amp; Consulting</h3>
+            <p>
+              From scoping an internal tool to modernizing legacy reporting spreadsheets, we provide hands-on engineering, architecture reviews, and maintainable codebases.
+            </p>
+            <ul class="tag-list">
+              <li>Technical discovery</li>
+              <li>Custom web &amp; mobile</li>
+              <li>Long-term support</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="integrations">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Where We Fit</p>
+          <h2>Connecting field operations with building management</h2>
+        </div>
+
+        <div class="split-grid">
+          <div class="split-block">
+            <h3>Building Management Teams</h3>
+            <p>
+              Keep facility managers, maintenance supervisors, and property operators aligned with real-time visibility into site walks, preventive maintenance, and equipment health.
+            </p>
+            <ul class="check-list">
+              <li>Standardized HVAC, electrical, and safety inspection logs</li>
+              <li>Automatic work-order creation from field findings</li>
+              <li>Audit-ready compliance history per building and asset</li>
+            </ul>
+          </div>
+
+          <div class="split-block">
+            <h3>Engineering &amp; Commissioning Teams</h3>
+            <p>
+              Eliminate transcription errors between site visits and engineering deliverables. Structure field measurements once and route them to reports, CAD/BIM trackers, or client portals.
+            </p>
+            <ul class="check-list">
+              <li>Structured commissioning checklists and punch lists</li>
+              <li>Photo-annotated deficiency tracking with location metadata</li>
+              <li>Clean data exports to spreadsheets, databases, and APIs</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="approach">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">How We Work</p>
+          <h2>Pragmatic engineering from discovery to deployment</h2>
+        </div>
+
+        <ol class="steps-grid">
+          <li class="step-card">
+            <span class="step-num">01</span>
+            <h3>Field Discovery</h3>
+            <p>We shadow or map how your technicians and engineers actually capture data today, identifying friction and integration bottlenecks.</p>
+          </li>
+          <li class="step-card">
+            <span class="step-num">02</span>
+            <h3>Focused Architecture</h3>
+            <p>We design lean, reliable software and APIs that fit your existing stack—no unnecessary complexity or vendor lock-in.</p>
+          </li>
+          <li class="step-card">
+            <span class="step-num">03</span>
+            <h3>Iterative Delivery</h3>
+            <p>Working milestones are tested with real field workflows early so edge cases like poor signal or legacy formats are solved fast.</p>
+          </li>
+          <li class="step-card">
+            <span class="step-num">04</span>
+            <h3>Clean Handover</h3>
+            <p>Clear documentation, automated deployments, and ongoing consulting support whenever your operations scale.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section section-contact" id="contact">
+      <div class="container contact-box">
+        <div class="contact-copy">
+          <p class="eyebrow">Get in Touch</p>
+          <h2 id="contact-heading">Have a fieldwork or integration challenge?</h2>
+          <p>
+            Whether you need a custom mobile reporting tool, an integration between field teams and building management software, or technical consulting on an existing project, let&rsquo;s talk.
+          </p>
+          <div class="contact-direct">
+            <a class="btn btn-secondary" href="mailto:techservicesinfo01@gmail.com?subject=TechServices%20Inquiry">
+              Email TechServices
+            </a>
+            <a class="btn btn-secondary" href="https://wa.me/584161930724" target="_blank" rel="noopener noreferrer">
+              WhatsApp +58 416-1930724
+            </a>
+            <a class="btn btn-secondary" href="https://t.me/TECHSERVICESVE" target="_blank" rel="noopener noreferrer">
+              Telegram @TECHSERVICESVE
+            </a>
+            <button
+              type="button"
+              class="btn btn-secondary"
+              id="copy-email-btn"
+              data-email="techservicesinfo01@gmail.com"
+            >
+              Copy email address
+            </button>
+          </div>
+          <p class="contact-note" id="copy-status" role="status" aria-live="polite">
+            <code>techservicesinfo01@gmail.com</code>
+          </p>
+          <dl class="contact-details">
+            <div>
+              <dt>Phone / WhatsApp</dt>
+              <dd><a href="tel:+584161930724">+58 416-1930724</a></dd>
+            </div>
+            <div>
+              <dt>Email</dt>
+              <dd><a href="mailto:techservicesinfo01@gmail.com">techservicesinfo01@gmail.com</a></dd>
+            </div>
+            <div>
+              <dt>Telegram</dt>
+              <dd><a href="https://t.me/TECHSERVICESVE" target="_blank" rel="noopener noreferrer">@TECHSERVICESVE</a></dd>
+            </div>
+            <div>
+              <dt>Address</dt>
+              <dd>Av Naiguatá, Empresarial Seguros Horizonte PB, El Rosal, Chacao, 1060</dd>
+            </div>
+          </dl>
+          <div class="qr-grid">
+            <figure class="qr-card">
+              <img
+                src="assets/whatsapp-qr.png"
+                alt="WhatsApp Business QR code for TechServices (+58 416-1930724)"
+                loading="lazy"
+              >
+              <figcaption>Scan to chat on WhatsApp</figcaption>
+            </figure>
+            <figure class="qr-card">
+              <img
+                src="assets/telegram-qr.jpg"
+                alt="Telegram QR code for TechServices (@TECHSERVICESVE)"
+                loading="lazy"
+              >
+              <figcaption>Scan to chat on Telegram</figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <form class="contact-form" id="contact-form" aria-labelledby="contact-heading" data-mailto="techservicesinfo01@gmail.com">
+          <div class="form-field">
+            <label for="contact-name">Full name <span aria-hidden="true">*</span></label>
+            <input
+              type="text"
+              id="contact-name"
+              name="name"
+              autocomplete="name"
+              required
+              data-error="contact-name-error"
+            >
+            <span id="contact-name-error" class="error-msg">
+              <span aria-hidden="true">!</span> Please enter your name.
+            </span>
+          </div>
+
+          <div class="form-field">
+            <label for="contact-email">Work email <span aria-hidden="true">*</span></label>
+            <input
+              type="email"
+              id="contact-email"
+              name="email"
+              autocomplete="email"
+              autocorrect="off"
+              autocapitalize="none"
+              spellcheck="false"
+              required
+              data-error="contact-email-error"
+            >
+            <span id="contact-email-error" class="error-msg">
+              <span aria-hidden="true">!</span> Please enter a valid email address.
+            </span>
+          </div>
+
+          <div class="form-field">
+            <label for="contact-message">Project details <span aria-hidden="true">*</span></label>
+            <textarea
+              id="contact-message"
+              name="message"
+              rows="4"
+              minlength="10"
+              required
+              data-error="contact-message-error"
+            ></textarea>
+            <span id="contact-message-error" class="error-msg">
+              <span aria-hidden="true">!</span> Please describe your project (at least 10 characters).
+            </span>
+          </div>
+
+          <button type="submit" class="btn btn-primary">Send inquiry</button>
+          <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; <span id="year">2026</span> TechServices. Software Development &amp; Consulting.</p>
+      <ul class="footer-links">
+        <li><a href="#solutions">Solutions</a></li>
+        <li><a href="#integrations">Integrations</a></li>
+        <li><a href="#approach">Approach</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
