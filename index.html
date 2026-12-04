@@ -10,22 +10,28 @@
       if (savedScheme === 'light' || savedScheme === 'dark') {
         document.querySelector('meta[name="color-scheme"]').content = savedScheme;
       }
+      var savedLang = localStorage.getItem('ts-lang');
+      var navLang = (navigator.languages && navigator.languages[0]) || navigator.language || 'en';
+      var initialLang = (savedLang === 'es' || savedLang === 'en')
+        ? savedLang
+        : (navLang.toLowerCase().startsWith('es') ? 'es' : 'en');
+      document.documentElement.lang = initialLang;
     } catch (e) {}
   </script>
   <title>TechServices — Fieldwork Software &amp; Engineering Integrations</title>
   <meta name="description" content="TechServices builds mobile fieldwork reporting tools and system integrations for building management and engineering teams.">
-  <meta name="theme-color" content="#0f172a" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#090d16" media="(prefers-color-scheme: dark)">
   <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <a class="skip-link visually-hidden" href="#main-heading">Skip to content</a>
+  <a class="skip-link visually-hidden" href="#main-heading" data-i18n="skipLink">Skip to content</a>
 
   <header class="site-header">
     <div class="container header-inner">
-      <a class="brand" href="#top" aria-label="TechServices home">
-        <svg class="brand-mark" width="32" height="32" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+      <a class="brand" href="#top" aria-label="TechServices">
+        <svg class="brand-mark" width="34" height="34" viewBox="0 0 64 64" fill="none" aria-hidden="true">
           <rect width="64" height="64" rx="14" fill="#0F172A"/>
           <rect x="6" y="6" width="52" height="52" rx="10" stroke="#38BDF8" stroke-width="2" stroke-opacity="0.4"/>
           <path d="M16 22H34M25 22V44" stroke="#F8FAFC" stroke-width="4.5" stroke-linecap="round"/>
@@ -36,6 +42,11 @@
       </a>
 
       <div class="header-actions">
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-lang="es" aria-pressed="false">ES</button>
+        </div>
+
         <button
           type="button"
           class="icon-btn"
@@ -43,11 +54,11 @@
           aria-label="Toggle color theme"
           title="Toggle color theme"
         >
-          <svg class="icon-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="12" cy="12" r="4"/>
             <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
           </svg>
-          <svg class="icon-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
           </svg>
         </button>
@@ -60,7 +71,7 @@
           aria-controls="primary-nav"
           aria-label="Open navigation menu"
         >
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
             <path d="M4 7h16M4 12h16M4 17h16"/>
           </svg>
         </button>
@@ -68,10 +79,10 @@
 
       <nav class="primary-nav" id="primary-nav" aria-label="Primary">
         <ul>
-          <li><a href="#solutions">Solutions</a></li>
-          <li><a href="#integrations">Integrations</a></li>
-          <li><a href="#approach">Approach</a></li>
-          <li><a href="#contact" class="nav-cta">Contact</a></li>
+          <li><a href="#solutions" data-i18n="navSolutions">Solutions</a></li>
+          <li><a href="#integrations" data-i18n="navIntegrations">Integrations</a></li>
+          <li><a href="#approach" data-i18n="navApproach">Approach</a></li>
+          <li><a href="#contact" class="nav-cta" data-i18n="navContact">Contact</a></li>
         </ul>
       </nav>
     </div>
@@ -79,36 +90,42 @@
 
   <main id="main">
     <section class="hero" id="top">
+      <div class="hero-bg" aria-hidden="true"></div>
       <div class="container hero-grid">
         <div class="hero-copy">
-          <p class="eyebrow">Software Development &amp; Technical Consulting</p>
-          <h1 id="main-heading" tabindex="-1">Fieldwork tools built for mobile engineering teams.</h1>
-          <p class="lead">
-            TechServices designs and delivers practical software for on-site technicians, building management operators, and engineering teams—connecting field reporting directly to the systems your business runs on.
+          <p class="eyebrow" data-i18n="heroEyebrow">Software Development &amp; Technical Consulting</p>
+          <h1 id="main-heading" tabindex="-1" data-i18n="heroTitle">Fieldwork software built for mobile engineering teams.</h1>
+          <p class="lead" data-i18n="heroLead">
+            TechServices designs and delivers practical tools for on-site technicians, building management operators, and engineering teams—connecting field reporting directly to the systems your business runs on.
           </p>
           <div class="hero-actions">
-            <a class="btn btn-primary" href="#contact">Start a conversation</a>
-            <a class="btn btn-secondary" href="#solutions">Explore solutions</a>
+            <a class="btn btn-primary" href="#contact" data-i18n="heroCtaPrimary">Start a conversation</a>
+            <a class="btn btn-secondary" href="#solutions" data-i18n="heroCtaSecondary">Explore solutions</a>
           </div>
+          <ul class="hero-metrics" aria-label="Key capabilities">
+            <li><strong data-i18n="metric1Title">Offline-first</strong><span data-i18n="metric1Desc">Reliable in basements &amp; rooftops</span></li>
+            <li><strong data-i18n="metric2Title">BMS / CMMS</strong><span data-i18n="metric2Desc">Direct API &amp; work-order sync</span></li>
+            <li><strong data-i18n="metric3Title">Zero bloat</strong><span data-i18n="metric3Desc">Built for real field workflows</span></li>
+          </ul>
         </div>
 
         <aside class="hero-panel" aria-label="Core capabilities summary">
           <div class="panel-header">
             <span class="status-dot" aria-hidden="true"></span>
-            <span class="panel-title">Field-to-Office Architecture</span>
+            <span class="panel-title" data-i18n="panelTitle">Field-to-Office Architecture</span>
           </div>
           <dl class="capability-list">
             <div>
-              <dt>Mobile Field Reporting</dt>
-              <dd>Offline-ready inspections, structured checklists, photo logs, and asset tagging.</dd>
+              <dt data-i18n="cap1Title">Mobile Field Reporting</dt>
+              <dd data-i18n="cap1Desc">Offline-ready inspections, structured checklists, photo logs, and asset tagging.</dd>
             </div>
             <div>
-              <dt>BMS &amp; CMMS Integrations</dt>
-              <dd>Reliable APIs syncing work orders, telemetry, and compliance records.</dd>
+              <dt data-i18n="cap2Title">BMS &amp; CMMS Integrations</dt>
+              <dd data-i18n="cap2Desc">Reliable APIs syncing work orders, telemetry, and compliance records.</dd>
             </div>
             <div>
-              <dt>Engineering Advisory</dt>
-              <dd>Pragmatic architecture, workflow automation, and custom tooling.</dd>
+              <dt data-i18n="cap3Title">Engineering Advisory</dt>
+              <dd data-i18n="cap3Desc">Pragmatic architecture, workflow automation, and custom tooling.</dd>
             </div>
           </dl>
         </aside>
@@ -118,9 +135,9 @@
     <section class="section" id="solutions">
       <div class="container">
         <div class="section-head">
-          <p class="eyebrow">Solutions</p>
-          <h2>Purpose-built for teams working on-site</h2>
-          <p class="section-intro">
+          <p class="eyebrow" data-i18n="solEyebrow">Solutions</p>
+          <h2 data-i18n="solTitle">Purpose-built for teams working on-site</h2>
+          <p class="section-intro" data-i18n="solIntro">
             Generic office software breaks down in mechanical rooms, rooftops, and job sites. We build tools that respect connectivity limits, gloved hands, and tight engineering schedules.
           </p>
         </div>
@@ -128,55 +145,55 @@
         <div class="card-grid">
           <article class="card">
             <div class="card-icon" aria-hidden="true">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <rect x="5" y="2" width="14" height="20" rx="2"/>
                 <path d="M12 18h.01"/>
               </svg>
             </div>
-            <h3>Mobile Fieldwork Reporting</h3>
-            <p>
+            <h3 data-i18n="sol1Title">Mobile Fieldwork Reporting</h3>
+            <p data-i18n="sol1Desc">
               Fast, offline-first mobile forms and inspection workflows that capture measurements, photos, timestamps, and signatures—then sync cleanly when signal returns.
             </p>
             <ul class="tag-list">
-              <li>Offline-first sync</li>
-              <li>Asset &amp; QR tagging</li>
-              <li>Automated PDF reports</li>
+              <li data-i18n="sol1Tag1">Offline-first sync</li>
+              <li data-i18n="sol1Tag2">Asset &amp; QR tagging</li>
+              <li data-i18n="sol1Tag3">Automated PDF reports</li>
             </ul>
           </article>
 
           <article class="card">
             <div class="card-icon" aria-hidden="true">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
                 <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
               </svg>
             </div>
-            <h3>Building &amp; Engineering Integrations</h3>
-            <p>
+            <h3 data-i18n="sol2Title">Building &amp; Engineering Integrations</h3>
+            <p data-i18n="sol2Desc">
               Bridge the gap between field teams and back-office platforms. We integrate mobile apps with BMS, CMMS, ERP, and document repositories without manual re-entry.
             </p>
             <ul class="tag-list">
-              <li>REST &amp; webhook pipelines</li>
-              <li>Work order sync</li>
-              <li>Telemetry ingestion</li>
+              <li data-i18n="sol2Tag1">REST &amp; webhook pipelines</li>
+              <li data-i18n="sol2Tag2">Work order sync</li>
+              <li data-i18n="sol2Tag3">Telemetry ingestion</li>
             </ul>
           </article>
 
           <article class="card">
             <div class="card-icon" aria-hidden="true">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="m16 18 6-6-6-6"/>
                 <path d="m8 6-6 6 6 6"/>
               </svg>
             </div>
-            <h3>Software Development &amp; Consulting</h3>
-            <p>
+            <h3 data-i18n="sol3Title">Software Development &amp; Consulting</h3>
+            <p data-i18n="sol3Desc">
               From scoping an internal tool to modernizing legacy reporting spreadsheets, we provide hands-on engineering, architecture reviews, and maintainable codebases.
             </p>
             <ul class="tag-list">
-              <li>Technical discovery</li>
-              <li>Custom web &amp; mobile</li>
-              <li>Long-term support</li>
+              <li data-i18n="sol3Tag1">Technical discovery</li>
+              <li data-i18n="sol3Tag2">Custom web &amp; mobile</li>
+              <li data-i18n="sol3Tag3">Long-term support</li>
             </ul>
           </article>
         </div>
@@ -186,32 +203,32 @@
     <section class="section section-alt" id="integrations">
       <div class="container">
         <div class="section-head">
-          <p class="eyebrow">Where We Fit</p>
-          <h2>Connecting field operations with building management</h2>
+          <p class="eyebrow" data-i18n="intEyebrow">Where We Fit</p>
+          <h2 data-i18n="intTitle">Connecting field operations with building management</h2>
         </div>
 
         <div class="split-grid">
           <div class="split-block">
-            <h3>Building Management Teams</h3>
-            <p>
+            <h3 data-i18n="int1Title">Building Management Teams</h3>
+            <p data-i18n="int1Desc">
               Keep facility managers, maintenance supervisors, and property operators aligned with real-time visibility into site walks, preventive maintenance, and equipment health.
             </p>
             <ul class="check-list">
-              <li>Standardized HVAC, electrical, and safety inspection logs</li>
-              <li>Automatic work-order creation from field findings</li>
-              <li>Audit-ready compliance history per building and asset</li>
+              <li data-i18n="int1Item1">Standardized HVAC, electrical, and safety inspection logs</li>
+              <li data-i18n="int1Item2">Automatic work-order creation from field findings</li>
+              <li data-i18n="int1Item3">Audit-ready compliance history per building and asset</li>
             </ul>
           </div>
 
           <div class="split-block">
-            <h3>Engineering &amp; Commissioning Teams</h3>
-            <p>
+            <h3 data-i18n="int2Title">Engineering &amp; Commissioning Teams</h3>
+            <p data-i18n="int2Desc">
               Eliminate transcription errors between site visits and engineering deliverables. Structure field measurements once and route them to reports, CAD/BIM trackers, or client portals.
             </p>
             <ul class="check-list">
-              <li>Structured commissioning checklists and punch lists</li>
-              <li>Photo-annotated deficiency tracking with location metadata</li>
-              <li>Clean data exports to spreadsheets, databases, and APIs</li>
+              <li data-i18n="int2Item1">Structured commissioning checklists and punch lists</li>
+              <li data-i18n="int2Item2">Photo-annotated deficiency tracking with location metadata</li>
+              <li data-i18n="int2Item3">Clean data exports to spreadsheets, databases, and APIs</li>
             </ul>
           </div>
         </div>
@@ -221,30 +238,30 @@
     <section class="section" id="approach">
       <div class="container">
         <div class="section-head">
-          <p class="eyebrow">How We Work</p>
-          <h2>Pragmatic engineering from discovery to deployment</h2>
+          <p class="eyebrow" data-i18n="appEyebrow">How We Work</p>
+          <h2 data-i18n="appTitle">Pragmatic engineering from discovery to deployment</h2>
         </div>
 
         <ol class="steps-grid">
           <li class="step-card">
             <span class="step-num">01</span>
-            <h3>Field Discovery</h3>
-            <p>We shadow or map how your technicians and engineers actually capture data today, identifying friction and integration bottlenecks.</p>
+            <h3 data-i18n="step1Title">Field Discovery</h3>
+            <p data-i18n="step1Desc">We shadow or map how your technicians and engineers actually capture data today, identifying friction and integration bottlenecks.</p>
           </li>
           <li class="step-card">
             <span class="step-num">02</span>
-            <h3>Focused Architecture</h3>
-            <p>We design lean, reliable software and APIs that fit your existing stack—no unnecessary complexity or vendor lock-in.</p>
+            <h3 data-i18n="step2Title">Focused Architecture</h3>
+            <p data-i18n="step2Desc">We design lean, reliable software and APIs that fit your existing stack—no unnecessary complexity or vendor lock-in.</p>
           </li>
           <li class="step-card">
             <span class="step-num">03</span>
-            <h3>Iterative Delivery</h3>
-            <p>Working milestones are tested with real field workflows early so edge cases like poor signal or legacy formats are solved fast.</p>
+            <h3 data-i18n="step3Title">Iterative Delivery</h3>
+            <p data-i18n="step3Desc">Working milestones are tested with real field workflows early so edge cases like poor signal or legacy formats are solved fast.</p>
           </li>
           <li class="step-card">
             <span class="step-num">04</span>
-            <h3>Clean Handover</h3>
-            <p>Clear documentation, automated deployments, and ongoing consulting support whenever your operations scale.</p>
+            <h3 data-i18n="step4Title">Clean Handover</h3>
+            <p data-i18n="step4Desc">Clear documentation, automated deployments, and ongoing consulting support whenever your operations scale.</p>
           </li>
         </ol>
       </div>
@@ -253,13 +270,13 @@
     <section class="section section-contact" id="contact">
       <div class="container contact-box">
         <div class="contact-copy">
-          <p class="eyebrow">Get in Touch</p>
-          <h2 id="contact-heading">Have a fieldwork or integration challenge?</h2>
-          <p>
+          <p class="eyebrow" data-i18n="conEyebrow">Get in Touch</p>
+          <h2 id="contact-heading" data-i18n="conTitle">Have a fieldwork or integration challenge?</h2>
+          <p data-i18n="conDesc">
             Whether you need a custom mobile reporting tool, an integration between field teams and building management software, or technical consulting on an existing project, let&rsquo;s talk.
           </p>
           <div class="contact-direct">
-            <a class="btn btn-secondary" href="mailto:techservicesinfo01@gmail.com?subject=TechServices%20Inquiry">
+            <a class="btn btn-secondary" href="mailto:techservicesinfo01@gmail.com?subject=TechServices%20Inquiry" data-i18n="conBtnEmail">
               Email TechServices
             </a>
             <a class="btn btn-secondary" href="https://wa.me/584161930724" target="_blank" rel="noopener noreferrer">
@@ -273,6 +290,7 @@
               class="btn btn-secondary"
               id="copy-email-btn"
               data-email="techservicesinfo01@gmail.com"
+              data-i18n="conBtnCopy"
             >
               Copy email address
             </button>
@@ -282,11 +300,11 @@
           </p>
           <dl class="contact-details">
             <div>
-              <dt>Phone / WhatsApp</dt>
+              <dt data-i18n="conLabelPhone">Phone / WhatsApp</dt>
               <dd><a href="tel:+584161930724">+58 416-1930724</a></dd>
             </div>
             <div>
-              <dt>Email</dt>
+              <dt data-i18n="conLabelEmail">Email</dt>
               <dd><a href="mailto:techservicesinfo01@gmail.com">techservicesinfo01@gmail.com</a></dd>
             </div>
             <div>
@@ -294,7 +312,7 @@
               <dd><a href="https://t.me/TECHSERVICESVE" target="_blank" rel="noopener noreferrer">@TECHSERVICESVE</a></dd>
             </div>
             <div>
-              <dt>Address</dt>
+              <dt data-i18n="conLabelAddress">Address</dt>
               <dd>Av Naiguatá, Empresarial Seguros Horizonte PB, El Rosal, Chacao, 1060</dd>
             </div>
           </dl>
@@ -305,7 +323,7 @@
                 alt="WhatsApp Business QR code for TechServices (+58 416-1930724)"
                 loading="lazy"
               >
-              <figcaption>Scan to chat on WhatsApp</figcaption>
+              <figcaption data-i18n="qrWhatsapp">Scan to chat on WhatsApp</figcaption>
             </figure>
             <figure class="qr-card">
               <img
@@ -313,14 +331,14 @@
                 alt="Telegram QR code for TechServices (@TECHSERVICESVE)"
                 loading="lazy"
               >
-              <figcaption>Scan to chat on Telegram</figcaption>
+              <figcaption data-i18n="qrTelegram">Scan to chat on Telegram</figcaption>
             </figure>
           </div>
         </div>
 
         <form class="contact-form" id="contact-form" aria-labelledby="contact-heading" data-mailto="techservicesinfo01@gmail.com">
           <div class="form-field">
-            <label for="contact-name">Full name <span aria-hidden="true">*</span></label>
+            <label for="contact-name"><span data-i18n="formNameLabel">Full name</span> <span aria-hidden="true">*</span></label>
             <input
               type="text"
               id="contact-name"
@@ -330,12 +348,12 @@
               data-error="contact-name-error"
             >
             <span id="contact-name-error" class="error-msg">
-              <span aria-hidden="true">!</span> Please enter your name.
+              <span aria-hidden="true">!</span> <span data-i18n="formNameError">Please enter your name.</span>
             </span>
           </div>
 
           <div class="form-field">
-            <label for="contact-email">Work email <span aria-hidden="true">*</span></label>
+            <label for="contact-email"><span data-i18n="formEmailLabel">Work email</span> <span aria-hidden="true">*</span></label>
             <input
               type="email"
               id="contact-email"
@@ -348,12 +366,12 @@
               data-error="contact-email-error"
             >
             <span id="contact-email-error" class="error-msg">
-              <span aria-hidden="true">!</span> Please enter a valid email address.
+              <span aria-hidden="true">!</span> <span data-i18n="formEmailError">Please enter a valid email address.</span>
             </span>
           </div>
 
           <div class="form-field">
-            <label for="contact-message">Project details <span aria-hidden="true">*</span></label>
+            <label for="contact-message"><span data-i18n="formMsgLabel">Project details</span> <span aria-hidden="true">*</span></label>
             <textarea
               id="contact-message"
               name="message"
@@ -363,11 +381,11 @@
               data-error="contact-message-error"
             ></textarea>
             <span id="contact-message-error" class="error-msg">
-              <span aria-hidden="true">!</span> Please describe your project (at least 10 characters).
+              <span aria-hidden="true">!</span> <span data-i18n="formMsgError">Please describe your project (at least 10 characters).</span>
             </span>
           </div>
 
-          <button type="submit" class="btn btn-primary">Send inquiry</button>
+          <button type="submit" class="btn btn-primary" data-i18n="formSubmit">Send inquiry</button>
           <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
         </form>
       </div>
@@ -376,12 +394,12 @@
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <p>&copy; <span id="year">2026</span> TechServices. Software Development &amp; Consulting.</p>
+      <p>&copy; <span id="year">2026</span> TechServices. <span data-i18n="footerTag">Software Development &amp; Consulting.</span></p>
       <ul class="footer-links">
-        <li><a href="#solutions">Solutions</a></li>
-        <li><a href="#integrations">Integrations</a></li>
-        <li><a href="#approach">Approach</a></li>
-        <li><a href="#contact">Contact</a></li>
+        <li><a href="#solutions" data-i18n="navSolutions">Solutions</a></li>
+        <li><a href="#integrations" data-i18n="navIntegrations">Integrations</a></li>
+        <li><a href="#approach" data-i18n="navApproach">Approach</a></li>
+        <li><a href="#contact" data-i18n="navContact">Contact</a></li>
       </ul>
     </div>
   </footer>
