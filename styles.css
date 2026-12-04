@@ -760,8 +760,11 @@ p:last-child {
 
 .qr-card img {
   display: block;
-  width: 10.5rem;
-  height: auto;
+  width: 9.5rem;
+  height: 9.5rem;
+  margin-inline: auto;
+  padding: 0.35rem;
+  background: #ffffff;
   border-radius: calc(var(--radius-sm) - 2px);
 }
 
