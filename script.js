@@ -293,21 +293,31 @@
         if (target === sys) {
           localStorage.removeItem('color-scheme');
           schemeMeta.content = 'light dark';
+          document.documentElement.removeAttribute('data-theme');
         } else {
           localStorage.setItem('color-scheme', target);
           schemeMeta.content = target;
+          document.documentElement.setAttribute('data-theme', target);
         }
       } catch (e) {
         schemeMeta.content = target === sys ? 'light dark' : target;
+        if (target === sys) {
+          document.documentElement.removeAttribute('data-theme');
+        } else {
+          document.documentElement.setAttribute('data-theme', target);
+        }
       }
     });
 
     window.addEventListener('storage', function (event) {
       if (event.key === 'color-scheme') {
-        schemeMeta.content =
-          event.newValue === 'light' || event.newValue === 'dark'
-            ? event.newValue
-            : 'light dark';
+        if (event.newValue === 'light' || event.newValue === 'dark') {
+          schemeMeta.content = event.newValue;
+          document.documentElement.setAttribute('data-theme', event.newValue);
+        } else {
+          schemeMeta.content = 'light dark';
+          document.documentElement.removeAttribute('data-theme');
+        }
       }
     });
   }

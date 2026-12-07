@@ -8,6 +8,7 @@
     try {
       var savedScheme = localStorage.getItem('color-scheme');
       if (savedScheme === 'light' || savedScheme === 'dark') {
+        document.documentElement.setAttribute('data-theme', savedScheme);
         document.querySelector('meta[name="color-scheme"]').content = savedScheme;
       }
       var savedLang = localStorage.getItem('ts-lang');
@@ -20,9 +21,10 @@
   </script>
   <title>TechServices — Fieldwork Software &amp; Engineering Integrations</title>
   <meta name="description" content="TechServices builds mobile fieldwork reporting tools and system integrations for building management and engineering teams.">
-  <meta name="theme-color" content="#090d16" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#13171f" media="(prefers-color-scheme: dark)">
   <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
